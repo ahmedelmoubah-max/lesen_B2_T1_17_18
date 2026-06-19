@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<title>TELC Lesen 17–18 – Kartoffel</title>
+<style>
+:root {
+  --bg:#eef3f9; --card:#fff; --soft:#edf4ff; --text:#172033; --muted:#66758a; --line:#d5dfec;
+  --blue:#1d4ed8; --purple:#6d28d9; --green:#15803d; --red:#b91c1c; --reader-size:18px;
+}
+body.dark {
+  --bg:#07111f; --card:#101d31; --soft:#172a45; --text:#f2f7ff; --muted:#afbed2; --line:#2d4666;
+  --blue:#60a5fa; --purple:#a78bfa; --green:#4ade80; --red:#fda4af;
+}
+* { box-sizing:border-box; }
+html { overflow-x:hidden; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { margin:0; min-height:100vh; overflow-x:hidden; color:var(--text); background:var(--bg); font-family:Arial,"Noto Sans Arabic",sans-serif; -webkit-font-smoothing:antialiased; }
+button,select { font:inherit; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+button { border:0; }
+.page { width:100%; max-width:720px; margin:0 auto; padding:max(10px,env(safe-area-inset-top)) 10px calc(30px + env(safe-area-inset-bottom)); }
+.toolbar { display:grid; grid-template-columns:minmax(0,1fr) 48px 48px 48px; gap:7px; align-items:center; padding:8px; border:1px solid var(--line); border-radius:17px; background:var(--card); box-shadow:0 8px 24px rgba(15,23,42,.09); }
+.toolbar-title { min-width:0; padding:0 4px; }
+.toolbar-title strong { display:block; overflow:hidden; direction:ltr; text-align:left; text-overflow:ellipsis; white-space:nowrap; font-size:14px; }
+.toolbar-title small { display:block; overflow:hidden; margin-top:2px; color:var(--muted); text-overflow:ellipsis; white-space:nowrap; font-size:11px; }
+.tool { display:grid; place-items:center; width:48px; height:48px; padding:0; border:1px solid var(--line); border-radius:14px; color:var(--text); background:var(--soft); font-weight:900; cursor:pointer; }
+.tool:active,.action:active,.word:active { transform:scale(.96); }
+.hero { margin-top:12px; padding:24px 17px; border-radius:24px; color:white; background:linear-gradient(135deg,#1d4ed8,#6d28d9); box-shadow:0 14px 35px rgba(29,78,216,.20); }
+.hero-badge { display:inline-block; padding:6px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(255,255,255,.13); font-size:12px; font-weight:900; }
+.hero h1 { margin:14px 0 8px; direction:ltr; text-align:left; font-size:30px; line-height:1.1; }
+.hero p { margin:0; line-height:1.75; font-size:15px; }
+.tip { margin-top:15px; padding:11px 12px; border-radius:13px; background:rgba(0,0,0,.17); line-height:1.65; font-size:13px; }
+.panel { margin-top:12px; padding:15px; border:1px solid var(--line); border-radius:19px; background:var(--card); box-shadow:0 10px 28px rgba(15,23,42,.07); }
+.panel h2 { margin:0 0 4px; font-size:21px; }
+.panel-note { margin:0 0 14px; color:var(--muted); font-size:13px; }
+.progress-label { display:flex; justify-content:space-between; margin-bottom:8px; font-weight:900; }
+.progress-track { overflow:hidden; height:11px; border-radius:999px; background:var(--soft); }
+.progress-bar { width:0%; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--blue),var(--purple)); transition:width .2s ease; }
+.instruction { margin-bottom:13px; padding:12px; border-right:5px solid #f59e0b; border-radius:13px; background:var(--soft); line-height:1.85; }
+.headings { display:grid; gap:8px; }
+.heading-card { display:grid; grid-template-columns:42px minmax(0,1fr); gap:10px; align-items:start; padding:11px; border:1px solid var(--line); border-radius:14px; background:var(--soft); }
+.letter { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; color:white; background:linear-gradient(135deg,var(--blue),var(--purple)); font-weight:1000; direction:ltr; }
+.heading-text { padding-top:6px; font-weight:800; line-height:1.6; }
+.readings { display:grid; gap:12px; }
+.reading-card { overflow:hidden; border:1px solid var(--line); border-radius:17px; background:var(--card); }
+.reading-card.correct { border:2px solid var(--green); }
+.reading-card.wrong { border:2px solid var(--red); }
+.reading-head { display:grid; grid-template-columns:42px minmax(0,1fr) auto; gap:9px; align-items:center; padding:10px 11px; border-bottom:1px solid var(--line); background:var(--soft); direction:ltr; }
+.number { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; color:#111827; background:linear-gradient(135deg,#fde047,#f59e0b); font-size:20px; font-weight:1000; }
+.feedback { direction:rtl; padding:5px 8px; border-radius:999px; font-size:11px; font-weight:900; }
+.reading-card.correct .feedback { color:var(--green); background:rgba(21,128,61,.10); }
+.reading-card.wrong .feedback { color:var(--red); background:rgba(185,28,28,.10); }
+.de { direction:ltr; text-align:left; }
+.reading-text { padding:15px 13px 9px; font-size:var(--reader-size); line-height:2.02; overflow-wrap:anywhere; }
+.word { display:inline; margin:0; padding:3px 1px; color:inherit; background:transparent; border-radius:5px; text-decoration:underline; text-decoration-style:dotted; text-decoration-color:var(--blue); text-underline-offset:4px; cursor:pointer; }
+.word:hover,.word:focus { color:var(--blue); background:rgba(37,99,235,.10); outline:none; text-decoration-style:solid; }
+.choice { padding:10px 11px 13px; }
+.choice label { display:block; margin-bottom:6px; color:var(--muted); font-size:13px; font-weight:900; }
+select { width:100%; min-height:54px; padding:0 12px; border:1px solid var(--line); border-radius:14px; color:var(--text); background:var(--soft); font-size:16px; }
+.solution { margin-top:8px; color:var(--red); line-height:1.6; font-size:13px; font-weight:800; }
+.actions { display:grid; grid-template-columns:1fr; gap:8px; margin-top:14px; }
+.action { min-height:53px; padding:9px 12px; border-radius:14px; color:var(--text); background:var(--soft); border:1px solid var(--line); font-weight:900; cursor:pointer; }
+.action.primary { color:white; border:0; background:linear-gradient(135deg,var(--blue),var(--purple)); }
+.result { display:none; margin-top:12px; padding:17px; border:1px solid var(--line); border-radius:15px; text-align:center; background:var(--soft); }
+.result.show { display:block; }
+.score { direction:ltr; color:var(--blue); font-size:32px; font-weight:1000; }
+.overlay { display:none; position:fixed; z-index:999; inset:0; align-items:flex-end; justify-content:center; padding:10px 8px calc(8px + env(safe-area-inset-bottom)); background:rgba(2,8,23,.50); }
+.overlay.open { display:flex; }
+.sheet { width:100%; max-width:720px; overflow:hidden; border:1px solid var(--line); border-radius:22px 22px 16px 16px; background:var(--card); box-shadow:0 25px 80px rgba(0,0,0,.35); animation:slideUp .18s ease-out; }
+.sheet-head { display:flex; align-items:center; justify-content:space-between; min-height:55px; padding:8px 10px 8px 15px; border-bottom:1px solid var(--line); color:var(--muted); font-size:13px; font-weight:900; }
+.close { width:46px; height:46px; border-radius:13px; color:var(--text); background:var(--soft); font-size:20px; cursor:pointer; }
+.translation { padding:21px 15px 15px; text-align:center; }
+.translation-word { direction:ltr; color:var(--blue); font-size:31px; font-weight:1000; overflow-wrap:anywhere; }
+.arrow { margin:7px 0; color:var(--muted); font-size:23px; }
+.translation-ar { font-size:27px; line-height:1.5; font-weight:1000; }
+.speak { width:calc(100% - 24px); min-height:52px; margin:0 12px 13px; border:1px solid var(--line); border-radius:14px; color:var(--text); background:var(--soft); font-weight:900; cursor:pointer; }
+.toast { display:none; position:fixed; z-index:1200; top:calc(12px + env(safe-area-inset-top)); left:50%; width:calc(100% - 24px); max-width:520px; padding:12px 14px; border-radius:13px; color:white; background:#111827; transform:translateX(-50%); text-align:center; font-size:14px; font-weight:900; box-shadow:0 12px 32px rgba(0,0,0,.28); }
+.toast.show { display:block; }
+@keyframes slideUp { from { transform:translateY(20px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+@media(min-width:520px) { .headings { grid-template-columns:1fr 1fr; } .actions { grid-template-columns:1fr 1fr; } }
+@media(max-width:350px) { .toolbar { grid-template-columns:minmax(0,1fr) 44px 44px 44px; } .tool { width:44px; height:44px; } .toolbar-title small { display:none; } }
+@media print { .toolbar,.actions,.overlay,.progress-panel { display:none!important; } body { background:white; } .panel,.reading-card,.hero { box-shadow:none; break-inside:avoid; } .word { text-decoration:none; } }
+</style>
+</head>
+<body>
+<main class="page">
+<header class="toolbar">
+  <div class="toolbar-title"><strong>TELC Lesen 17–18</strong><small>Kartoffel · Aloe Vera · Spargel</small></div>
+  <button type="button" class="tool" id="themeBtn" aria-label="الوضع الليلي">☾</button>
+  <button type="button" class="tool" id="fontPlus" aria-label="تكبير الخط">A+</button>
+  <button type="button" class="tool" id="fontMinus" aria-label="تصغير الخط">A−</button>
+</header>
+<section class="hero">
+  <span class="hero-badge">TELC · LESEN · TEIL 1</span>
+  <h1>Lesen 17–18: Kartoffel</h1>
+  <p>قرا العناوين والنصوص، ومن بعد اختار العنوان المناسب لكل نص.</p>
+  <div class="tip">اضغط على أي كلمة ألمانية باش تبان الترجمة ديالها بالعربية.</div>
+</section>
+<section class="panel progress-panel">
+  <div class="progress-label"><span>التقدم</span><span id="progressText" dir="ltr">0 / 5</span></div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</section>
+<section class="panel">
+  <h2>العناوين A–J</h2><p class="panel-note">قرا العناوين كاملين قبل النصوص.</p>
+  <div class="headings" id="headings"></div>
+</section>
+<section class="panel">
+  <h2>النصوص 1–5</h2><p class="panel-note">اختار لكل نص عنواناً واحداً.</p>
+  <div class="instruction de" id="instruction"></div>
+  <div class="readings" id="readings"></div>
+  <div class="actions">
+    <button type="button" class="action primary" id="checkBtn">صحّح الأجوبة</button>
+    <button type="button" class="action" id="showBtn">بين الحل</button>
+    <button type="button" class="action" id="resetBtn">مسح الاختيارات</button>
+    <button type="button" class="action" id="printBtn">طباعة</button>
+  </div>
+  <div class="result" id="result"><div class="score" id="score">0 / 5</div><div id="resultText"></div></div>
+</section>
+</main>
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="ترجمة الكلمة">
+    <div class="sheet-head"><span>ترجمة الكلمة</span><button type="button" class="close" id="closeSheet">×</button></div>
+    <div class="translation"><div class="translation-word" id="sheetWord"></div><div class="arrow">↓</div><div class="translation-ar" id="sheetTranslation"></div></div>
+    <button type="button" class="speak" id="speakBtn">🔊 نطق الكلمة</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const headings = [{"letter": "A", "text": "Das ideale Gemüse für schwer Arbeitende"}, {"letter": "B", "text": "Ein schlankes Gemüse für schlanke Leute"}, {"letter": "C", "text": "Gesunde Ernährung mit Aloe Vera"}, {"letter": "D", "text": "Gesundes Leben schützt vor Zivilisationskrankheiten"}, {"letter": "E", "text": "Gesundheitsrisiken durch fettreiche Ernährung"}, {"letter": "F", "text": "Kartoffelrezepte als Zeitungsbeilage"}, {"letter": "G", "text": "Pflanzliche Kosmetik für gesunde Haut"}, {"letter": "H", "text": "Tolle Figur durch ausgewogene Ernährung"}, {"letter": "I", "text": "Von der Wildpflanze zum international geschätzten Nahrungsmittel"}, {"letter": "J", "text": "WHO untersucht Zusammenhang von Krebs und Herzinfarkt"}];
+const readings = [{"id": 1, "answer": "J", "reason": "النص كيهضر على دراسات WHO وعلاقة نمط الحياة بالأمراض الخطيرة بحال السرطان والنوبة القلبية.", "text": "Über zehntausend wissenschaftliche Studien wurden in den vergangenen Jahren im Auftrag der Weltgesundheitsorganisation WHO durchgeführt, um herauszubekommen, warum manche Menschen erheblich seltener an lebensgefährlichen Krankheiten wie Krebs oder Herzinfarkt erkranken als andere. Die Zahl dieser Erkrankungen hat nämlich in den Industriestaaten inzwischen einen traurigen Höhepunkt erreicht. Die Forscher fanden heraus, dass mit wenigen Tricks viele Menschen gesünder leben und damit ihr Leben verlängern könnten. Das Risiko eines Herzinfarkts kann man zum Beispiel durch den täglichen Verzehr eines Apfels und tägliches zwanzigminütiges Radfahren erheblich reduzieren. Die Entstehung von Krebs hemmt zum Beispiel der tägliche Genuss eines Löffels reinen Olivenöls oder eine große Tasse grünen Tees. Gegen Stress hilft Vitamin-C-reiche Ernährung und regelmäßiges Schwimmen."}, {"id": 2, "answer": "G", "reason": "النص كيهضر على Aloe Vera واستعمال الجيل ديالها فالكريمات والعناية بالبشرة والحروق الخفيفة.", "text": "Am Mittelmeer und in Mexiko wächst die Aloe-Vera-Pflanze, der in der heutigen Naturmedizin eine wachsende Rolle zukommt. Durch die dickfleischigen Blätter dieser Pflanze ist für Schädlinge kein Hindurchkommen, deshalb kann sie in Plantagen ohne chemische Schutzmittel angebaut werden. Unter der dicken Haut der Pflanze befindet sich eine gelartige Flüssigkeit, deren Aufgabe darin besteht, Wasser möglichst lange zu speichern - schließlich ist die Pflanze in extrem trockenen Landschaften beheimatet. Dieses Gel ist sehr vitamin- und mineralstoffreich. In der Wundheilung ist Aloegel sehr effektiv. Kosmetisch wird es für Cremes benutzt, die Hauterkrankungen und leichte Verbrennungen wie zum Beispiel Sonnenbrand lindern, Feuchtigkeit spenden und die Haut straffen."}, {"id": 3, "answer": "B", "reason": "النص كيهضر على Spargel كخضرة ما كتغلظش وكتعطي طاقة قليلة، يعني مناسبة لفكرة الخضرة الرشيقة.", "text": "Eine der ältesten bekannten Gemüsesorten ist der Spargel. Schon vor 5000 Jahren war er bei den Chinesen bekannt. Geschätzt wurde er vor allem in der Medizin als Herzschutzmittel und zur Stärkung der körpereigenen Abwehrkräfte; Spargel hält gesund. Heute schätzen wir am Spargel besonders, dass er nicht dick macht. Die körperlich hart arbeitende Bevölkerung früherer Zeiten schätzte ihn deshalb nicht sehr, weil er kaum Energie lieferte. Im Südwesten Deutschlands wächst der Spargel von Mitte April bis zum Johannistag, dem 24. Juni. Besonders rund um Mainz, Darmstadt, Heidelberg, Bruchsal und in der Pfalz erntet man das stangenförmige Gemüse. In Deutschland ist allerdings der weiße Spargel, der unter der Erde wächst, populärer als sein oberirdisch wachsender Bruder, der grüne Spargel."}, {"id": 4, "answer": "H", "reason": "النص على النحافة والدايتات، وكيأكد أن التغذية المتوازنة كتعاون الجسم يستعمل المواد الغذائية مزيان.", "text": "Schlank sein ist \"in\". Deshalb versuchen Millionen Menschen nicht nur in Deutschland immer wieder ihre Pfunde loszuwerden. Und so purzeln sie von einer Diät zur nächsten, immer mit dem gleichen Erfolg: Nach dem Abnehmen nehmen sie genauso schnell wieder zu. Und bei vielen kommt mit dem Gewichtsverlust die Krankheit, denn die meisten Diäten sind sehr einseitig und entziehen dem Körper viele für sein Wohlbefinden wichtige Nährstoffe. Hier setzt eine neue Theorie an: Sie unterscheidet Nahrungsmittel in Fetthorter, die Fett im Körper speichern, und Fettburner, die dem Körper helfen, zu viel Fett und damit Kilos zu verwerten. Frisches Gemüse, Obst, Fisch und Geflügel versorgen den Körper mit Energie und helfen ihm dabei, die Nahrungsstoffe optimal zu verwerten. Iss dich schlank, lautet das Motto der Fatburnertheorie. Aber ist es nur eine neue Theorie oder hilft sie uns wirklich schlank zu werden?"}, {"id": 5, "answer": "I", "reason": "النص كيهضر على أصل البطاطا من أمريكا الجنوبية وكيفاش ولات غذاء معروف عالمياً وفأوروبا.", "text": "Als typisch deutsch gilt sie, doch rund um den Globus ist sie eines der Basislebensmittel schlechthin. In Österreich nennt man sie Erdapfel, an der Mosel heißt sie Grumbeere. Gemeint ist die überaus populäre Kartoffel. Hunderte verschiedener Sorten gibt es auf der Welt, doch ihr Ursprung liegt in Südamerika. Präkolumbianische Kulturen begannen damit, die bis dahin wild wachsende Urform der Kartoffel systematisch anzubauen. Die englischen Seehelden Sir Francis Drake und Sir Walter Raleigh sollen sie im 16. Jahrhundert nach Europa mitgebracht haben. Etwa zur gleichen Zeit wurde sie in Spanien und Portugal bekannt. Dennoch ist das Klischee von der \"deutschen\" Kartoffel nicht ganz falsch, denn zu vielen traditionellen Gerichten wird die Knolle gekocht oder in der Form von Bratkartoffeln, Kartoffelknödeln oder Pommes frites als Beilage gereicht. Informationen rund um die Kartoffel in www.rheinzeitung.de/kartoffel"}];
+const translations = {"das": "الـ / هذا", "ideale": "المثالية", "gemüse": "خضار", "für": "لـ / من أجل", "schwer": "ثقيل / شاق", "arbeitende": "العاملة", "ein": "واحد / أداة نكرة", "schlankes": "رشيق / قليل السعرات", "schlanke": "رشيقون", "leute": "الناس", "gesunde": "صحية", "ernährung": "التغذية", "mit": "مع", "aloe": "ألوة", "vera": "فيرا", "gesundes": "صحي", "leben": "الحياة / يعيش", "schützt": "يحمي", "vor": "من / قبل", "zivilisationskrankheiten": "أمراض العصر", "gesundheitsrisiken": "مخاطر صحية", "durch": "بسبب / عبر", "fettreiche": "غنية بالدهون", "kartoffelrezepte": "وصفات البطاطا", "als": "كـ / بصفة", "zeitungsbeilage": "ملحق جريدة", "pflanzliche": "نباتية", "kosmetik": "مستحضرات تجميل", "haut": "البشرة", "tolle": "رائعة", "figur": "قوام / شكل الجسم", "ausgewogene": "متوازنة", "von": "من", "der": "الـ", "wildpflanze": "نبات بري", "zum": "إلى", "international": "دولياً", "geschätzten": "المقدّر / المحبوب", "nahrungsmittel": "مادة غذائية", "untersucht": "يفحص / يدرس", "zusammenhang": "العلاقة", "krebs": "السرطان", "und": "و", "herzinfarkt": "نوبة قلبية", "über": "أكثر من / فوق", "zehntausend": "عشرة آلاف", "wissenschaftliche": "علمية", "studien": "دراسات", "wurden": "تمّ", "in": "في", "den": "الـ", "vergangenen": "الماضية", "jahren": "سنوات", "auftrag": "طلب / تكليف", "weltgesundheitsorganisation": "منظمة الصحة العالمية", "durchgeführt": "أُنجزت", "um": "لكي / حول", "herauszubekommen": "لمعرفة", "warum": "لماذا", "manche": "بعض", "menschen": "الناس", "erheblich": "بشكل كبير", "seltener": "أقل حدوثاً", "lebensgefährlichen": "خطيرة على الحياة", "krankheiten": "أمراض", "wie": "مثل", "oder": "أو", "erkranken": "يمرضون", "andere": "آخرون", "die": "الـ / التي", "zahl": "العدد", "dieser": "هذه", "erkrankungen": "الأمراض", "hat": "لديه / قد", "nämlich": "فإنّ / بالفعل", "industriestaaten": "الدول الصناعية", "inzwischen": "في هذه الأثناء", "einen": "واحداً", "traurigen": "محزن", "höhepunkt": "ذروة", "erreicht": "وصلت", "forscher": "الباحثون", "fanden": "وجدوا", "heraus": "خارج / اكتشفوا", "dass": "أنّ", "wenigen": "قليلة", "tricks": "حيل / خطوات", "viele": "كثيرون", "gesünder": "أكثر صحة", "damit": "بذلك", "ihr": "خاصتهم", "verlängern": "يطيلون", "könnten": "يمكن أن", "risiko": "الخطر", "eines": "لـ / واحد", "kann": "يمكن", "man": "المرء", "beispiel": "مثال", "täglichen": "اليومي", "verzehr": "تناول", "apfels": "تفاحة", "tägliches": "يومي", "zwanzigminütiges": "لمدة عشرين دقيقة", "radfahren": "ركوب الدراجة", "reduzieren": "يقلل", "entstehung": "نشوء / تكوّن", "hemmt": "يمنع / يبطئ", "genuss": "تناول / استمتاع", "löffels": "ملعقة", "reinen": "نقي", "olivenöls": "زيت الزيتون", "große": "كبيرة", "tasse": "كوب", "grünen": "أخضر", "tees": "شاي", "gegen": "ضد", "stress": "التوتر", "hilft": "يساعد", "vitamin-c-reiche": "غنية بفيتامين C", "regelmäßiges": "منتظم", "schwimmen": "السباحة", "am": "في / على", "mittelmeer": "البحر المتوسط", "mexiko": "المكسيك", "wächst": "ينمو", "pflanze": "نبات", "heutigen": "الحالي", "naturmedizin": "الطب الطبيعي", "eine": "واحدة", "wachsende": "نامية", "rolle": "دور", "zukommt": "تعود / تكون له", "dickfleischigen": "سميكة اللحم", "blätter": "أوراق", "schädlinge": "آفات / حشرات ضارة", "kein": "لا يوجد", "hindurchkommen": "المرور عبر", "deshalb": "لذلك", "sie": "هي / هم", "plantagen": "مزارع", "ohne": "بدون", "chemische": "كيميائية", "schutzmittel": "مواد حماية", "angebaut": "تُزرع", "werden": "يصبح", "unter": "تحت", "dicken": "سميكة", "befindet": "يوجد", "sich": "نفسه / توجد", "gelartige": "شبيهة بالجيل", "flüssigkeit": "سائل", "deren": "التي لها", "aufgabe": "مهمة", "darin": "في ذلك", "besteht": "تتمثل", "wasser": "الماء", "möglichst": "قدر الإمكان", "lange": "طويلاً", "zu": "إلى / أن", "speichern": "تخزن", "schließlich": "في النهاية / لأن", "extrem": "جداً", "trockenen": "جافة", "landschaften": "مناطق / مناظر", "beheimatet": "موطنها", "dieses": "هذا", "gel": "جيل", "sehr": "جداً", "vitamin": "فيتامين", "mineralstoffreich": "غني بالمعادن", "wundheilung": "التئام الجروح", "aloegel": "جيل الألوة", "effektiv": "فعال", "kosmetisch": "تجميلياً", "wird": "يتم", "cremes": "كريمات", "benutzt": "يُستعمل", "hauterkrankungen": "أمراض جلدية", "leichte": "خفيفة", "verbrennungen": "حروق", "sonnenbrand": "حروق الشمس", "lindern": "يخفف", "feuchtigkeit": "رطوبة", "spenden": "يعطي / يمنح", "straffen": "يشد", "ältesten": "الأقدم", "bekannten": "المعروفة", "gemüsesorten": "أنواع الخضار", "spargel": "الهليون", "schon": "من قبل / بالفعل", "5000": "٥٠٠٠", "chinesen": "الصينيون", "bekannt": "معروف", "geschätzt": "مُقدَّر", "wurde": "تم / كان", "vor allem": "خصوصاً", "medizin": "الطب", "herzschutzmittel": "وسيلة لحماية القلب", "stärkung": "تقوية", "körpereigenen": "الخاصة بالجسم", "abwehrkräfte": "قوى الدفاع / المناعة", "hält": "يحافظ", "gesund": "صحي", "heute": "اليوم", "schätzen": "نقدّر", "wir": "نحن", "besonders": "خصوصاً", "nicht": "لا", "dick": "سمين", "macht": "يجعل", "körperlich": "جسدياً", "hart": "بشدة", "bevölkerung": "السكان", "früherer": "سابقة", "zeiten": "أزمنة", "ihn": "إياه", "kaum": "نادراً / بالكاد", "energie": "طاقة", "lieferte": "كان يعطي", "südwesten": "جنوب غرب", "deutschlands": "ألمانيا", "mitte": "منتصف", "april": "أبريل", "bis": "حتى", "johannistag": "عيد يوحنا", "24": "٢٤", "juni": "يونيو", "rund": "حول", "mainz": "ماينتس", "darmstadt": "دارمشتات", "heidelberg": "هايدلبرغ", "bruchsal": "بروخزال", "pfalz": "بفالز", "erntet": "يحصد", "stangenförmige": "على شكل أعواد", "allerdings": "لكن / غير أن", "weiße": "أبيض", "erde": "الأرض", "populärer": "أكثر شعبية", "oberirdisch": "فوق الأرض", "wachsender": "النامي", "bruder": "أخ", "grüne": "أخضر", "schlank": "رشيق", "sein": "أن يكون", "ist": "هو / يكون", "versuchen": "يحاولون", "millionen": "ملايين", "nur": "فقط", "deutschland": "ألمانيا", "immer": "دائماً", "wieder": "مرة أخرى", "ihre": "خاصتهم / خاصتها", "pfunde": "كيلوغرامات / وزن زائد", "loszuwerden": "التخلص من", "purzeln": "يتنقلون / يسقطون", "diät": "حمية", "nächsten": "التالية", "gleichen": "نفس", "erfolg": "نجاح", "nach": "بعد", "abnehmen": "إنقاص الوزن", "nehmen": "يزدادون / يأخذون", "genauso": "بنفس الشكل", "schnell": "بسرعة", "bei": "عند", "vielen": "كثيرين", "kommt": "يأتي", "gewichtsverlust": "فقدان الوزن", "krankheit": "مرض", "denn": "لأن", "meisten": "معظم", "diäten": "حميات", "einseitig": "غير متوازنة", "entziehen": "يسلبون", "körper": "الجسم", "wohlbefinden": "الراحة / الصحة", "wichtige": "مهمة", "nährstoffe": "مواد غذائية", "hier": "هنا", "setzt": "يبدأ / يضع", "neue": "جديدة", "theorie": "نظرية", "an": "على / يبدأ", "unterscheidet": "يميز", "fetthorter": "مخزّنات الدهون", "fett": "دهون", "fettburner": "حارقات الدهون", "helfen": "يساعدون", "viel": "كثير", "kilos": "كيلوغرامات", "verwerten": "يستعمل / يستفيد من", "frisches": "طازج", "obst": "فواكه", "fisch": "سمك", "geflügel": "دواجن", "versorgen": "يزودون", "dabei": "في ذلك", "nahrungsstoffe": "مواد غذائية", "optimal": "بشكل مثالي", "iss": "كُلْ", "dich": "نفسك", "lautet": "يقول / lautet", "motto": "شعار", "fatburnertheorie": "نظرية حرق الدهون", "aber": "لكن", "wirklich": "فعلاً", "typisch": "نموذجي", "deutsch": "ألماني", "gilt": "تُعتبر", "doch": "لكن", "globus": "العالم", "basislebensmittel": "مادة غذائية أساسية", "schlechthin": "بامتياز", "österreich": "النمسا", "nennt": "يسمي", "erdapfel": "تفاح الأرض / بطاطا", "mosel": "موزل", "heißt": "تسمى / يعني", "grumbeere": "اسم محلي للبطاطا", "gemeint": "المقصود", "überaus": "جداً", "populäre": "شعبية", "kartoffel": "البطاطا", "hunderte": "مئات", "verschiedener": "مختلفة", "sorten": "أصناف", "gibt": "يوجد", "welt": "العالم", "ursprung": "الأصل", "liegt": "يقع", "südamerika": "أمريكا الجنوبية", "präkolumbianische": "ما قبل كولومبوس", "kulturen": "حضارات", "begannen": "بدأت", "dahin": "حتى ذلك الوقت", "wild": "برّي", "urform": "الشكل الأصلي", "systematisch": "بشكل منظم", "anzubauen": "زراعة", "englischen": "إنجليز", "seehelden": "أبطال البحر", "sollen": "يقال إنهم", "jahrhundert": "قرن", "europa": "أوروبا", "mitgebracht": "جلبوا", "etwa": "تقريباً", "zeit": "وقت", "spanien": "إسبانيا", "portugal": "البرتغال", "dennoch": "مع ذلك", "klischee": "صورة نمطية", "deutschen": "الألمانية", "ganz": "تماماً", "falsch": "خاطئة", "traditionellen": "تقليدية", "gerichten": "أطباق", "knolle": "درنة", "gekocht": "مسلوقة", "form": "شكل", "bratkartoffeln": "بطاطا مقلية/مشوية", "kartoffelknödeln": "كرات بطاطا", "pommes": "بطاطس مقلية", "frites": "مقلية", "beilage": "طبق جانبي", "gereicht": "تُقدم", "informationen": "معلومات"};
+const optionsHtml = `<option value="A">A — Das ideale Gemüse für schwer Arbeitende</option><option value="B">B — Ein schlankes Gemüse für schlanke Leute</option><option value="C">C — Gesunde Ernährung mit Aloe Vera</option><option value="D">D — Gesundes Leben schützt vor Zivilisationskrankheiten</option><option value="E">E — Gesundheitsrisiken durch fettreiche Ernährung</option><option value="F">F — Kartoffelrezepte als Zeitungsbeilage</option><option value="G">G — Pflanzliche Kosmetik für gesunde Haut</option><option value="H">H — Tolle Figur durch ausgewogene Ernährung</option><option value="I">I — Von der Wildpflanze zum international geschätzten Nahrungsmittel</option><option value="J">J — WHO untersucht Zusammenhang von Krebs und Herzinfarkt</option>`;
+const instructionText = "Lesen Sie zuerst die zehn Überschriften. Lesen Sie dann die fünf Texte und entscheiden Sie, welche Überschrift (a–j) am besten zu welchem Text (1–5) passt. Tragen Sie Ihre Lösungen in den Antwortbogen bei den Aufgaben 1–5 ein.";
+const total = 5;
+let readerSize = 18;
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function normalizeWord(token) { return token.toLowerCase().replace(/^[-–—"„“'()\[\]{}.,;:!?]+|[-–—"„“'()\[\]{}.,;:!?]+$/g, ''); }
+function translationFor(token) {
+  const key = normalizeWord(token);
+  return translations[key] || 'ترجمة غير مضافة';
+}
+function addWrappedText(parent, text) {
+  const parts = text.split(/([A-Za-zÄÖÜäöüß0-9][A-Za-zÄÖÜäöüß0-9\-.]*)/g).filter(part => part !== '');
+  for (const part of parts) {
+    if (/^[A-Za-zÄÖÜäöüß0-9]/.test(part)) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'word'; b.dataset.word = part; b.dataset.translation = translationFor(part); b.textContent = part;
+      b.addEventListener('click', () => openSheet(part, b.dataset.translation));
+      parent.appendChild(b);
+    } else { parent.appendChild(document.createTextNode(part)); }
+  }
+}
+function renderHeadings() {
+  const root = $('#headings'); root.innerHTML = '';
+  for (const h of headings) {
+    const article = document.createElement('article'); article.className = 'heading-card';
+    const letter = document.createElement('span'); letter.className = 'letter'; letter.textContent = h.letter;
+    const text = document.createElement('div'); text.className = 'de heading-text'; addWrappedText(text, h.text);
+    article.append(letter, text); root.appendChild(article);
+  }
+}
+function renderInstruction() { addWrappedText($('#instruction'), instructionText); }
+function renderReadings() {
+  const root = $('#readings'); root.innerHTML = '';
+  for (const r of readings) {
+    const article = document.createElement('article'); article.className = 'reading-card'; article.id = `card-${r.id}`; article.dataset.answer = r.answer;
+    const head = document.createElement('header'); head.className = 'reading-head';
+    head.innerHTML = `<span class="number">${r.id}</span><strong>Text ${r.id}</strong><span class="feedback" id="feedback-${r.id}"></span>`;
+    const text = document.createElement('div'); text.className = 'de reading-text'; addWrappedText(text, r.text);
+    const choice = document.createElement('div'); choice.className = 'choice';
+    choice.innerHTML = `<label for="answer-${r.id}">العنوان المناسب</label><select id="answer-${r.id}" data-id="${r.id}"><option value="">اختار العنوان المناسب</option>${optionsHtml}</select><div class="solution" id="solution-${r.id}"></div>`;
+    article.append(head, text, choice); root.appendChild(article);
+  }
+}
+function toast(msg) { const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(window.__toast); window.__toast=setTimeout(()=>t.classList.remove('show'),1800); }
+function updateProgress() {
+  const done = $$('select').filter(s => s.value).length;
+  $('#progressText').textContent = `${done} / ${total}`;
+  $('#progressBar').style.width = `${done/total*100}%`;
+}
+function clearMarks() {
+  for (let i=1;i<=total;i++) {
+    $('#card-'+i).classList.remove('correct','wrong');
+    $('#feedback-'+i).textContent='';
+    $('#solution-'+i).textContent='';
+  }
+  $('#result').classList.remove('show');
+}
+function check(showMissing=false) {
+  let score = 0;
+  for (const r of readings) {
+    const i = r.id, sel = $('#answer-'+i), card = $('#card-'+i), fb = $('#feedback-'+i), sol = $('#solution-'+i);
+    card.classList.remove('correct','wrong'); sol.textContent = '';
+    if (!sel.value) { fb.textContent = showMissing ? 'خاصك تختار' : ''; continue; }
+    if (sel.value === r.answer) { score++; card.classList.add('correct'); fb.textContent = 'صحيح'; }
+    else { card.classList.add('wrong'); fb.textContent = 'غلط'; sol.textContent = `الحل الصحيح: ${r.answer} — ${r.reason}`; }
+  }
+  $('#score').textContent = `${score} / ${total}`;
+  $('#resultText').textContent = score === total ? 'ممتاز، كلشي صحيح.' : 'راجع النصوص اللي خرجو غلط.';
+  $('#result').classList.add('show');
+}
+function showSolutions() {
+  for (const r of readings) {
+    const i = r.id;
+    $('#answer-'+i).value = r.answer;
+    $('#solution-'+i).textContent = `الحل: ${r.answer} — ${r.reason}`;
+    $('#card-'+i).classList.remove('wrong'); $('#card-'+i).classList.add('correct');
+    $('#feedback-'+i).textContent = 'الحل';
+  }
+  updateProgress(); $('#score').textContent = '5 / 5'; $('#resultText').textContent = 'تم إظهار الحلول.'; $('#result').classList.add('show');
+}
+function setReaderSize(size) { readerSize = Math.max(15, Math.min(24, size)); document.documentElement.style.setProperty('--reader-size', readerSize + 'px'); localStorage.setItem('telc_reader_size_17_18', String(readerSize)); }
+function openSheet(word, translation) { $('#sheetWord').textContent = word; $('#sheetTranslation').textContent = translation || 'ترجمة غير مضافة'; $('#overlay').classList.add('open'); $('#overlay').setAttribute('aria-hidden','false'); }
+function closeSheet() { $('#overlay').classList.remove('open'); $('#overlay').setAttribute('aria-hidden','true'); }
+function bindControls() {
+  $$('select').forEach(s => s.addEventListener('change', () => { clearMarks(); updateProgress(); }));
+  $('#checkBtn').addEventListener('click', () => check(true));
+  $('#showBtn').addEventListener('click', showSolutions);
+  $('#resetBtn').addEventListener('click', () => { $$('select').forEach(s => s.value=''); clearMarks(); updateProgress(); toast('تم المسح'); });
+  $('#printBtn').addEventListener('click', () => window.print());
+  $('#fontPlus').addEventListener('click', () => setReaderSize(readerSize + 1));
+  $('#fontMinus').addEventListener('click', () => setReaderSize(readerSize - 1));
+  $('#themeBtn').addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const dark = document.body.classList.contains('dark');
+    localStorage.setItem('telc_dark_17_18', dark ? '1' : '0');
+    $('#themeBtn').textContent = dark ? '☀' : '☾';
+  });
+  $('#closeSheet').addEventListener('click', closeSheet);
+  $('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeSheet(); });
+  $('#speakBtn').addEventListener('click', () => {
+    const word = $('#sheetWord').textContent;
+    if (!('speechSynthesis' in window)) { toast('النطق غير مدعوم في هذا المتصفح'); return; }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word); u.lang = 'de-DE'; u.rate = 0.85; window.speechSynthesis.speak(u);
+  });
+}
+renderHeadings(); renderInstruction(); renderReadings(); bindControls();
+const savedSize = parseInt(localStorage.getItem('telc_reader_size_17_18') || '18', 10); setReaderSize(savedSize);
+if (localStorage.getItem('telc_dark_17_18') === '1') { document.body.classList.add('dark'); $('#themeBtn').textContent='☀'; }
+updateProgress();
+</script>
+</body>
+</html>
